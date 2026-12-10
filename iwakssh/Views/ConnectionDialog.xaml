@@ -1,0 +1,212 @@
+<ui:FluentWindow x:Class="iwakssh.Views.ConnectionDialog"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="SSH iwak — Connection"
+                 Icon="/Assets/iwak.ico"
+                 Width="460"
+                 Height="535"
+                 ResizeMode="NoResize"
+                 WindowStartupLocation="CenterOwner"
+                 Background="Transparent"
+                 WindowBackdropType="Acrylic"
+                 WindowCornerPreference="Round"
+                 ExtendsContentIntoTitleBar="True">
+
+    <Border CornerRadius="12"
+            BorderThickness="1"
+            BorderBrush="{StaticResource OuterRimBorderBrush}"
+            Background="{StaticResource MainAreaGlassGradient}">
+        <Grid Margin="22,18,22,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Dialog Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,16" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <StackPanel>
+                    <TextBlock x:Name="DialogHeadingText"
+                               Text="New Linux VPS Connection"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="#FFFFFFFF" />
+                    <TextBlock Text="Credentials are encrypted locally using Windows DPAPI"
+                               FontSize="12"
+                               Foreground="#A8B3D1"
+                               Margin="0,2,0,0" />
+                </StackPanel>
+                <Button HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Style="{StaticResource WindowCloseCaptionButtonStyle}"
+                        Click="CancelButton_Click"
+                        ToolTip="Close">
+                    <TextBlock Text="✕" FontSize="12" />
+                </Button>
+            </Grid>
+
+            <!-- Form Fields -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock Text="Session Name" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                    <TextBox x:Name="NameBox"
+                             Style="{StaticResource GlassInputTextBoxStyle}"
+                             Text="Production VPS"
+                             Margin="0,0,0,12" />
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="96" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Host / IP Address" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                            <TextBox x:Name="HostBox"
+                                     Style="{StaticResource GlassInputTextBoxStyle}"
+                                     Text="192.168.1.10" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Port" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                            <TextBox x:Name="PortBox"
+                                     Style="{StaticResource GlassInputTextBoxStyle}"
+                                     Text="22" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="140" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Username" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                            <TextBox x:Name="UsernameBox"
+                                     Style="{StaticResource GlassInputTextBoxStyle}"
+                                     Text="root" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Icon Style" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                            <ComboBox x:Name="IconCombo" SelectedIndex="0" Height="34">
+                                <ComboBoxItem Content="Linux Server" />
+                                <ComboBoxItem Content="Web Server" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Authentication Method" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,6" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <RadioButton x:Name="PasswordAuthRadio"
+                                     Content="Password"
+                                     IsChecked="True"
+                                     Foreground="#E2E8F0"
+                                     Margin="0,0,18,0"
+                                     Checked="AuthMethod_Changed" />
+                        <RadioButton x:Name="PrivateKeyAuthRadio"
+                                     Content="SSH Private Key (.pem / id_rsa)"
+                                     Foreground="#E2E8F0"
+                                     Checked="AuthMethod_Changed" />
+                    </StackPanel>
+
+                    <!-- Password Section -->
+                    <StackPanel x:Name="PasswordPanel">
+                        <TextBlock Text="SSH Password" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                        <PasswordBox x:Name="PasswordBox"
+                                     Height="34"
+                                     Padding="10,6"
+                                     Foreground="#F8FAFC"
+                                     Background="#1EFFFFFF"
+                                     BorderBrush="#38FFFFFF"
+                                     BorderThickness="1" />
+                    </StackPanel>
+
+                    <!-- Private Key Section -->
+                    <StackPanel x:Name="PrivateKeyPanel" Visibility="Collapsed">
+                        <TextBlock Text="Private Key File" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="PrivateKeyPathBox"
+                                     Grid.Column="0"
+                                     Style="{StaticResource GlassInputTextBoxStyle}" />
+                            <Button Grid.Column="2"
+                                    Content="Browse..."
+                                    Padding="12,6"
+                                    Foreground="#FFFFFFFF"
+                                    Background="#2EFFFFFF"
+                                    BorderBrush="#48FFFFFF"
+                                    BorderThickness="1"
+                                    Cursor="Hand"
+                                    Click="BrowseKey_Click" />
+                        </Grid>
+
+                        <TextBlock Text="Key Passphrase (optional)" FontSize="12" Foreground="#CBD5E1" Margin="0,0,0,5" />
+                        <PasswordBox x:Name="PassphraseBox"
+                                     Height="34"
+                                     Padding="10,6"
+                                     Foreground="#F8FAFC"
+                                     Background="#1EFFFFFF"
+                                     BorderBrush="#38FFFFFF"
+                                     BorderThickness="1" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="ErrorText"
+                               Foreground="#F87171"
+                               FontSize="12"
+                               Margin="0,10,0,0"
+                               Visibility="Collapsed"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Dialog Actions -->
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,16,0,0">
+                <Button Content="Cancel"
+                        Padding="16,8"
+                        Margin="0,0,10,0"
+                        Foreground="#E2E8F0"
+                        Background="#1EFFFFFF"
+                        BorderBrush="#36FFFFFF"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Click="CancelButton_Click" />
+                <Button Content="Save Profile"
+                        Padding="16,8"
+                        Margin="0,0,10,0"
+                        Foreground="#FFFFFFFF"
+                        Background="#2EFFFFFF"
+                        BorderBrush="#48FFFFFF"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Click="SaveOnly_Click" />
+                <Button Content="Connect Now"
+                        Padding="18,8"
+                        FontWeight="SemiBold"
+                        Foreground="#FFFFFFFF"
+                        BorderBrush="#70A5B4FC"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Click="ConnectNow_Click">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#CC6366F1" Offset="0" />
+                            <GradientStop Color="#CC8B5CF6" Offset="1" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</ui:FluentWindow>

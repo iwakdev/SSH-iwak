@@ -1,0 +1,383 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ==================== LIQUID GLASS (macOS Tahoe 26 / iOS 26) ==================== -->
+    <LinearGradientBrush x:Key="LiquidSidebarGlassGradient" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Color="#48E0EAFF" Offset="0" />
+        <GradientStop Color="#2C93B4FF" Offset="0.45" />
+        <GradientStop Color="#366366F1" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="LiquidMainAreaGlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#52171D3D" Offset="0" />
+        <GradientStop Color="#60101633" Offset="0.55" />
+        <GradientStop Color="#6C0A0F24" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Frosted Dark & Frosted Light Variants -->
+    <LinearGradientBrush x:Key="SidebarGlassGradient" StartPoint="0,0" EndPoint="0.8,1">
+        <GradientStop Color="#44A5B4FC" Offset="0" />
+        <GradientStop Color="#2E7C8CF8" Offset="0.45" />
+        <GradientStop Color="#364C51BF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="MainAreaGlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#66161C3B" Offset="0" />
+        <GradientStop Color="#72111632" Offset="0.55" />
+        <GradientStop Color="#7A0B1026" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="LightSidebarGlassGradient" StartPoint="0,0" EndPoint="0.8,1">
+        <GradientStop Color="#6E6372CC" Offset="0" />
+        <GradientStop Color="#5A4E5CB8" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="LightMainAreaGlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#5847529E" Offset="0" />
+        <GradientStop Color="#64333C7D" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Clear Acrylic (Low Blur / Sheer See-Through Wallpaper) -->
+    <LinearGradientBrush x:Key="ClearSidebarGlassGradient" StartPoint="0,0" EndPoint="0.8,1">
+        <GradientStop Color="#20FFFFFF" Offset="0" />
+        <GradientStop Color="#14A5B4FC" Offset="0.5" />
+        <GradientStop Color="#1C1E2654" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ClearMainAreaGlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1A0E132B" Offset="0" />
+        <GradientStop Color="#220A0F24" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="ClearTerminalSurfaceBrush" Color="#6E070A16" />
+
+    <!-- Red Acrylic (Crimson / Ruby Frosted Glass) -->
+    <LinearGradientBrush x:Key="RedSidebarGlassGradient" StartPoint="0,0" EndPoint="0.8,1">
+        <GradientStop Color="#48FB7185" Offset="0" />
+        <GradientStop Color="#36E11D48" Offset="0.48" />
+        <GradientStop Color="#44881337" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="RedMainAreaGlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#66310917" Offset="0" />
+        <GradientStop Color="#7421060F" Offset="0.55" />
+        <GradientStop Color="#7E140309" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="RedTerminalSurfaceBrush" Color="#BD12050A" />
+
+    <LinearGradientBrush x:Key="RedRimBorderBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#BBFFFFFF" Offset="0" />
+        <GradientStop Color="#77FDA4AF" Offset="0.3" />
+        <GradientStop Color="#66F43F5E" Offset="0.65" />
+        <GradientStop Color="#99FFE4E6" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Bubble Oil (No Acrylic Blur — Unblurred Desktop + Soap-Bubble Iridescent Oil Film) -->
+    <LinearGradientBrush x:Key="BubbleSidebarGlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1A38BDF8" Offset="0" />
+        <GradientStop Color="#16F472B6" Offset="0.35" />
+        <GradientStop Color="#14FACC15" Offset="0.68" />
+        <GradientStop Color="#1834D399" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BubbleMainAreaGlassGradient" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#100A1426" Offset="0" />
+        <GradientStop Color="#121A0E24" Offset="0.5" />
+        <GradientStop Color="#1409191B" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="BubbleTerminalSurfaceBrush" Color="#3C060912" />
+
+    <LinearGradientBrush x:Key="BubbleOilRimBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#CC7DD3FC" Offset="0" />
+        <GradientStop Color="#CCF472B6" Offset="0.26" />
+        <GradientStop Color="#CCFDE047" Offset="0.52" />
+        <GradientStop Color="#CC34D399" Offset="0.78" />
+        <GradientStop Color="#CCA78BFA" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="BubbleOilFilmBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1C38BDF8" Offset="0" />
+        <GradientStop Color="#1AF472B6" Offset="0.25" />
+        <GradientStop Color="#18FDE047" Offset="0.5" />
+        <GradientStop Color="#1A34D399" Offset="0.75" />
+        <GradientStop Color="#1C818CF8" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Chromatic Liquid Glass Refraction Rim -->
+    <LinearGradientBrush x:Key="OuterRimBorderBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#AAFFFFFF" Offset="0" />
+        <GradientStop Color="#607DD3FC" Offset="0.28" />
+        <GradientStop Color="#44C084FC" Offset="0.62" />
+        <GradientStop Color="#90FFFFFF" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Apple Intelligence-Style Iridescent Ambient Glow -->
+    <LinearGradientBrush x:Key="AmbientIridescentBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#CC38BDF8" Offset="0" />
+        <GradientStop Color="#CC818CF8" Offset="0.33" />
+        <GradientStop Color="#CCE879F9" Offset="0.66" />
+        <GradientStop Color="#CCFB7185" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="GlassCardFill" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="GlassCardBorder" Color="#44FFFFFF" />
+    <SolidColorBrush x:Key="TerminalSurfaceBrush" Color="#C0080C18" />
+    <SolidColorBrush x:Key="TerminalBorderBrush" Color="#3CFFFFFF" />
+
+    <!-- Liquid Glass Specular Card Border -->
+    <Style x:Key="LiquidGlassCardStyle" TargetType="Border">
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#88FFFFFF" Offset="0" />
+                    <GradientStop Color="#30A5B4FC" Offset="0.5" />
+                    <GradientStop Color="#55E0E7FF" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#34FFFFFF" Offset="0" />
+                    <GradientStop Color="#16FFFFFF" Offset="0.55" />
+                    <GradientStop Color="#22A5B4FC" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Sidebar Navigation Button Style (Transparent hit container; Sliding Liquid Glass Lens sits underneath) -->
+    <Style x:Key="SidebarNavButtonStyle" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="#DDE5FA" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Height" Value="42" />
+        <Setter Property="Margin" Value="0,3" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="PillBorder"
+                            CornerRadius="12"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="1">
+                        <ContentPresenter Margin="14,0,12,0"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Stretch" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PillBorder" Property="Background" Value="#18FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="#FFFFFFFF" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Toolbar Glass Icon Button Style (Spring physics handled by SpringButtonBehavior) -->
+    <Style x:Key="GlassIconButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Foreground" Value="#E2E8F0" />
+        <Setter Property="Background" Value="#22FFFFFF" />
+        <Setter Property="BorderBrush" Value="#46FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="RootBorder"
+                            CornerRadius="9"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="RootBorder" Property="Background" Value="#3EFFFFFF" />
+                            <Setter TargetName="RootBorder" Property="BorderBrush" Value="#78FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="RootBorder" Property="Background" Value="#52FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Window Control Button Style -->
+    <Style x:Key="WindowCaptionButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Foreground" Value="#E2E8F0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="CapBg"
+                            CornerRadius="8"
+                            Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="CapBg" Property="Background" Value="#2EFFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="CapBg" Property="Background" Value="#46FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="WindowCloseCaptionButtonStyle" TargetType="Button" BasedOn="{StaticResource WindowCaptionButtonStyle}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="CapBg"
+                            CornerRadius="8"
+                            Background="{TemplateBinding Background}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="CapBg" Property="Background" Value="#CCEF4444" />
+                            <Setter Property="Foreground" Value="#FFFFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="CapBg" Property="Background" Value="#FFDC2626" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Modern Pill Toggle Switch -->
+    <Style x:Key="GlassToggleSwitchStyle" TargetType="CheckBox">
+        <Setter Property="Width" Value="44" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Border x:Name="Track"
+                            Width="44"
+                            Height="24"
+                            CornerRadius="12"
+                            Background="#38FFFFFF"
+                            BorderBrush="#66FFFFFF"
+                            BorderThickness="1">
+                        <Ellipse x:Name="Thumb"
+                                 Width="18"
+                                 Height="18"
+                                 Margin="2,0"
+                                 HorizontalAlignment="Left"
+                                 VerticalAlignment="Center"
+                                 Fill="#FFFFFFFF">
+                            <Ellipse.Effect>
+                                <DropShadowEffect ShadowDepth="1" BlurRadius="5" Opacity="0.35" Color="#000000" />
+                            </Ellipse.Effect>
+                        </Ellipse>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Track" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#CC38BDF8" Offset="0" />
+                                        <GradientStop Color="#CC8B5CF6" Offset="1" />
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Glass TextBox Style -->
+    <Style x:Key="GlassInputTextBoxStyle" TargetType="TextBox">
+        <Setter Property="Foreground" Value="#F1F5F9" />
+        <Setter Property="CaretBrush" Value="#FFFFFFFF" />
+        <Setter Property="Background" Value="#1EFFFFFF" />
+        <Setter Property="BorderBrush" Value="#44FFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Border"
+                            CornerRadius="9"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="0"
+                                      VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="#AA7DD3FC" />
+                            <Setter TargetName="Border" Property="Background" Value="#2CFFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Liquid Glass Progress Bar -->
+    <Style x:Key="LiquidProgressBarStyle" TargetType="ProgressBar">
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="Background" Value="#22FFFFFF" />
+        <Setter Property="Foreground">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#38BDF8" Offset="0" />
+                    <GradientStop Color="#818CF8" Offset="0.5" />
+                    <GradientStop Color="#E879F9" Offset="1" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border CornerRadius="4" Background="{TemplateBinding Background}" BorderBrush="#34FFFFFF" BorderThickness="1" ClipToBounds="True">
+                        <Grid x:Name="PART_Track">
+                            <Border x:Name="PART_Indicator"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="4"
+                                    Background="{TemplateBinding Foreground}" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,16 @@
+# Build & IDE outputs
+bin/
+obj/
+publish/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Local archives & unrelated scratch folders
+SshIwak.rar
+GlassSSH/
+Compile.bat
+_test_publish/
+Gemini_Generated_Image*.ico
